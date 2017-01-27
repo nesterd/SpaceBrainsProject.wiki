@@ -63,3 +63,30 @@
 `{`
     `"message": "Site not found"`
 `}`
+
+### **Создание объекта:**
+
+`POST http://host:5000/person/ИмяФамилия`
+
+`HTTP/1.0 201 CREATED`  
+`Content-Length: 80`  
+`Content-Type: application/json`  
+`Date: Fri, 27 Jan 2017 12:34:21 GMT`  
+`Server: Werkzeug/0.11.3 Python/3.6.0`  
+
+`{`
+    `"id": 2,`
+    `"name": "ИмяФамилия"`
+`}`
+
+### **В случае если объект уже существует:**
+
+`HTTP/1.0 400 BAD REQUEST`  
+`Content-Length: 107`  
+`Content-Type: application/json`  
+`Date: Fri, 27 Jan 2017 12:40:04 GMT`  
+`Server: Werkzeug/0.11.3 Python/3.6.0`  
+
+`{`
+    `"message": "A person with name 'Медведев' already exists."`
+`}`
