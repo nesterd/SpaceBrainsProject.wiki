@@ -1,0 +1,1 @@
+![](https://github.com/nesterd/SpaceBrainsProject/blob/master/Database/db_schema.png)
