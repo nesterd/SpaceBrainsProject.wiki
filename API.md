@@ -138,3 +138,23 @@
 `{`  
     `"message": "Person deleted"`  
 `}`
+
+### **Авторизация:**
+
+Используется JWT авторизация.  
+Для получения ключа необходимо сделать так:  
+`POST http://host:5000/auth` `Content-Type: application/json {"username":"someUser", "password":"secretWord"}`
+
+в ответе будет ключ:  
+`HTTP/1.0 200 OK`  
+`Content-Length: 36`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: Werkzeug/0.11.3 Python/3.6.0`  
+
+`{`  
+    `"access_token": "ключ"`  
+`}`
+
+его необходимо передавать в заголовке запросов в виде:  
+`Authorization:'JWT ключ'`  
