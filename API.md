@@ -9,7 +9,7 @@
 `HTTP/1.0 200 OK`  
 `Content-Length: 109`  
 `Content-Type: application/json`  
-`Date: Tue, 31 Jan 2017 08:10:35 GMT`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
 `Server: Werkzeug/0.11.15 Python/3.6.0`  
 
 `{`
@@ -27,7 +27,7 @@
 `HTTP/1.0 200 OK`  
 `Content-Length: 97`  
 `Content-Type: application/json`  
-`Date: Fri, 27 Jan 2017 09:27:01 GMT`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
 `Server: Werkzeug/0.11.3 Python/3.6.0`  
 
 `{`
@@ -55,7 +55,7 @@
 `HTTP/1.0 200 OK`  
 `Content-Length: 40`  
 `Content-Type: application/json`  
-`Date: Fri, 27 Jan 2017 09:31:08 GMT`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
 `Server: Werkzeug/0.11.3 Python/3.6.0`  
 
 `{`
@@ -67,7 +67,7 @@
 `HTTP/1.0 404 NOT FOUND`  
 `Content-Length: 36`  
 `Content-Type: application/json`  
-`Date: Fri, 27 Jan 2017 09:40:20 GMT`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
 `Server: Werkzeug/0.11.3 Python/3.6.0`  
 
 `{`
@@ -77,27 +77,64 @@
 ### **Создание объекта:**
 
 по имени:  
-`POST http://host:5000/person/ИмяФамилия`
+`POST http://host:5000/person/Имя`
 
 ответ:  
 `HTTP/1.0 201 CREATED`  
 `Content-Length: 80`  
 `Content-Type: application/json`  
-`Date: Fri, 27 Jan 2017 12:34:21 GMT`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
 `Server: Werkzeug/0.11.3 Python/3.6.0`  
 
 `{`
     `"id": 2,`
-    `"name": "ИмяФамилия"`
+    `"keywords": []`
+    `"name": "Имя"`
 `}`
 
 В случае если объект уже существует:  
 `HTTP/1.0 400 BAD REQUEST`  
 `Content-Length: 107`  
 `Content-Type: application/json`  
-`Date: Fri, 27 Jan 2017 12:40:04 GMT`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
 `Server: Werkzeug/0.11.3 Python/3.6.0`  
 
 `{`
     `"message": "A person with name 'Медведев' already exists."`
+`}`
+
+### **Редактирование объекта:**
+
+по ID:  
+`PUT http://host:5000/person/2` `Content-Type: application/json {"name":"Фамилия"}`
+
+ответ:  
+`HTTP/1.0 200 OK`  
+`Content-Length: 80`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: Werkzeug/0.11.3 Python/3.6.0`  
+
+`{`
+    `"id": 2,`
+    `"keywords": []`
+    `"name": "Фамилия"`
+`}`
+
+### **Редактирование объекта:**
+
+по ID:  
+`DELETE http://host:5000/person/2`  
+по имени:  
+`DELETE http://host:5000/person/имя`
+
+ответ:  
+`HTTP/1.0 200 OK`  
+`Content-Length: 36`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: Werkzeug/0.11.3 Python/3.6.0`  
+
+`{`  
+    `"message": "Person deleted"`  
 `}`
