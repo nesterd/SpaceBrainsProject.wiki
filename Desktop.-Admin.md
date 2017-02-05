@@ -64,3 +64,22 @@
 ![](https://github.com/nesterd/SpaceBrainsProject/blob/ai-2.0/DesktopAdmin/GUI-docs/persons/personsMain.png)
 ### Ключевые слова
 ![](https://github.com/nesterd/SpaceBrainsProject/blob/ai-2.0/DesktopAdmin/GUI-docs/keywords/keywordsMain.png)
+### Пользователи (Админстраторы, если авторизованный пользователь SUPER_ADMIN)
+- Общий вид справочника
+
+![](https://github.com/nesterd/SpaceBrainsProject/blob/ai-2.0/DesktopAdmin/GUI-docs/users/users.png)
+- Форма добавления
+
+![](https://github.com/nesterd/SpaceBrainsProject/blob/ai-2.0/DesktopAdmin/GUI-docs/users/add_new_user.png)
+- Вывод сообщений об ошибках
+
+![](https://github.com/nesterd/SpaceBrainsProject/blob/ai-2.0/DesktopAdmin/GUI-docs/users/no_name.png)
+![](https://github.com/nesterd/SpaceBrainsProject/blob/ai-2.0/DesktopAdmin/GUI-docs/users/no_login.png)
+![](https://github.com/nesterd/SpaceBrainsProject/blob/ai-2.0/DesktopAdmin/GUI-docs/users/no_email.png)
+![](https://github.com/nesterd/SpaceBrainsProject/blob/ai-2.0/DesktopAdmin/GUI-docs/users/wrong_email_format.png)
+![](https://github.com/nesterd/SpaceBrainsProject/blob/ai-2.0/DesktopAdmin/GUI-docs/users/no_pswd.png)
+- Редактирование существующего пользователя
+
+![](https://github.com/nesterd/SpaceBrainsProject/blob/ai-2.0/DesktopAdmin/GUI-docs/users/edit_user.png)
+### Статистика краулера
+![](https://github.com/nesterd/SpaceBrainsProject/blob/ai-2.0/DesktopAdmin/GUI-docs/crawlerStats/crawler_stats.png)
