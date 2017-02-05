@@ -1,1 +1,1 @@
-![](https://github.com/nesterd/SpaceBrainsProject/blob/master/Database/db_schema_v2.png)
+![](https://github.com/nesterd/SpaceBrainsProject/blob/ai-2.0/Database/db_schema_v2.png)
