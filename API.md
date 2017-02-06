@@ -10,11 +10,83 @@
 `/keyword/<id>` - ключевое слово, где <id> это номер в базе (Int)  
 `/keyword/<name>` - ключевое слово, где <name> текстовое значение (Str)  
 `/base_statistic` - статистика краулера  
+`/base_statistic/<id>` - статистика краулера по <id>  
+`/base_statistic/<name>` - статистика краулера по имени, где <name> имя/фамилия (Str)  
 `/auth` - аутентификация пользователя  
 `/register` - регистрация пользователя  
+`/users` - список пользователей  
+`/user/<id>` - пользователь, где <id> это номер в базе (Int)  
+`/admins` - список администраторов  
+
+### **Авторизация:**
+
+Используется JWT авторизация.  
+Для получения ключа необходимо сделать так:  
+`POST http://host:5000/auth` `Content-Type: application/json {"username":"someUser", "password":"secretWord"}`
+
+в ответе будет ключ:  
+`HTTP/1.0 200 OK`  
+`Content-Length: 36`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: Werkzeug/0.11.3 Python/3.6.0`  
+
+`{`  
+    `"access_token": "ключ"`  
+`}`
+
+его необходимо передавать в заголовке запросов в виде:  
+`Authorization:'JWT ключ'`  
+
+### **Создание пользователей:**
+
+`POST http://host:5000/register`  
+`Content-Type: application/json {"name":"Имя", "email":"mail@me.com", "username":"name" ,"password":"secret",}`  
+
+ответ:  
+`HTTP/1.0 201 CREATED`  
+`Content-Length: 109`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: Werkzeug/0.11.15 Python/3.6.0`  
+
+`{`
+    `"admin": 1,`
+    `"email": "mail@me.com",`
+    `"id": 2,`
+    `"name": "Имя",`
+    `"role": 2`
+`}`  
+
+Параметры username, password, email, name - обязательны для передачи. Роль и администратор будут подставлены автоматически.
+
+### **Редактирование пользователей:**
+
+`PUT http://host:5000/user/2`  
+`Content-Type: application/json {"name":"имя", "email":"", "username":"" ,"password":"",}`  
+
+ответ:  
+`HTTP/1.0 200 OK`  
+`Content-Length: 109`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: Werkzeug/0.11.15 Python/3.6.0`  
+
+`{`
+    `"admin": 1,`
+    `"email": "mail@me.com",`
+    `"id": 2,`
+    `"name": "имя",`
+    `"role": 2`
+`}`  
+
+Параметры username, password, email, name - обязательны для передачи, а вот их значения нет.  
+В случае пустого значения, поле изменено не будет.
 
 ### **Статистика сайтов:**
 
+список:
+`GET http://host:5000/base_statistic`  
 по ID:  
 `GET http://host:5000/base_statistic/1`  
 по имени:  
@@ -153,23 +225,3 @@
 `{`  
     `"message": "Person deleted"`  
 `}`
-
-### **Авторизация:**
-
-Используется JWT авторизация.  
-Для получения ключа необходимо сделать так:  
-`POST http://host:5000/auth` `Content-Type: application/json {"username":"someUser", "password":"secretWord"}`
-
-в ответе будет ключ:  
-`HTTP/1.0 200 OK`  
-`Content-Length: 36`  
-`Content-Type: application/json`  
-`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.3 Python/3.6.0`  
-
-`{`  
-    `"access_token": "ключ"`  
-`}`
-
-его необходимо передавать в заголовке запросов в виде:  
-`Authorization:'JWT ключ'`  
