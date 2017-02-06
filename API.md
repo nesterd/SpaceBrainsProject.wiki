@@ -1,22 +1,22 @@
 ### **Список ресурсов:**
 
-`/sites` - список всех сайтов  
-`/site/<id>` - один из сайтов, где <id> это номер в базе (Int)  
-`/site/<name>` - один из сайтов, где <name> его название (Str)  
-`/persons` - список всех личностей  
-`/person/<id>` - личность, где <id> это номер в базе (Int)  
-`/person/<name>` - личность, где <name> имя/фамилия (Str)  
-`/keywords` - список ключевых слов поиска  
-`/keyword/<id>` - ключевое слово, где <id> это номер в базе (Int)  
-`/keyword/<name>` - ключевое слово, где <name> текстовое значение (Str)  
-`/base_statistic` - статистика краулера  
-`/base_statistic/<id>` - статистика краулера по <id>  
-`/base_statistic/<name>` - статистика краулера по имени, где <name> имя/фамилия (Str)  
-`/auth` - аутентификация пользователя  
-`/register` - регистрация пользователя  
-`/users` - список пользователей  
-`/user/<id>` - пользователь, где <id> это номер в базе (Int)  
-`/admins` - список администраторов  
+`/sites` - список всех сайтов - `GET`  
+`/site/<id>` - один из сайтов, где <id> это номер в базе (Int) - `GET`, `PUT`, `DELETE`  
+`/site/<name>` - один из сайтов, где <name> его название (Str) - `GET`, `PUT`, `DELETE`  
+`/persons` - список всех личностей - `GET`  
+`/person/<id>` - личность, где <id> это номер в базе (Int) - `GET`, `PUT`, `DELETE`  
+`/person/<name>` - личность, где <name> имя/фамилия (Str) - `GET`, `PUT`, `DELETE`  
+`/keywords` - список ключевых слов поиска - `GET`  
+`/keyword/<id>` - ключевое слово, где <id> это номер в базе (Int) - `GET`, `PUT`, `DELETE`  
+`/keyword/<name>` - ключевое слово, где <name> текстовое значение (Str) - `GET`, `PUT`, `DELETE`  
+`/base_statistic` - статистика краулера - `GET`  
+`/base_statistic/<id>` - статистика краулера по <id> - `GET`  
+`/base_statistic/<name>` - статистика краулера по имени, где <name> имя/фамилия (Str) - `GET`  
+`/auth` - аутентификация пользователя - `POST`  
+`/register` - регистрация пользователя - `POST`  
+`/users` - список пользователей - `GET`  
+`/user/<id>` - пользователь, где <id> это номер в базе (Int) - `GET`, `PUT`, `DELETE`  
+`/admins` - список администраторов - `GET`  
 
 ### **Авторизация:**
 
@@ -40,6 +40,7 @@
 
 ### **Создание пользователей:**
 
+Параметры username, password, email, name - обязательны для передачи. Роль и администратор будут подставлены автоматически.  
 `POST http://host:5000/register`  
 `Content-Type: application/json {"name":"Имя", "email":"mail@me.com", "username":"name" ,"password":"secret",}`  
 
@@ -51,17 +52,17 @@
 `Server: Werkzeug/0.11.15 Python/3.6.0`  
 
 `{`
-    `"admin": 1,`
+    `"admin_id": 1,`
     `"email": "mail@me.com",`
     `"id": 2,`
     `"name": "Имя",`
     `"role": 2`
 `}`  
 
-Параметры username, password, email, name - обязательны для передачи. Роль и администратор будут подставлены автоматически.
-
 ### **Редактирование пользователей:**
 
+Параметры username, password, email, name - обязательны для передачи, а вот их значения нет.  
+В случае пустого значения, поле изменено не будет.  
 `PUT http://host:5000/user/2`  
 `Content-Type: application/json {"name":"имя", "email":"", "username":"" ,"password":"",}`  
 
@@ -73,15 +74,12 @@
 `Server: Werkzeug/0.11.15 Python/3.6.0`  
 
 `{`
-    `"admin": 1,`
+    `"admin_id": 1,`
     `"email": "mail@me.com",`
     `"id": 2,`
     `"name": "имя",`
     `"role": 2`
 `}`  
-
-Параметры username, password, email, name - обязательны для передачи, а вот их значения нет.  
-В случае пустого значения, поле изменено не будет.
 
 ### **Статистика сайтов:**
 
@@ -120,10 +118,12 @@
 `{`
     `"sites": [`
         `{`
+            `"admin_id": 1,`
             `"id": 1,`
             `"name": "lenta.ru"`
         `},`
         `{`
+            `"admin_id": 1,`
             `"id": 2,`
             `"name": "rbk.ru"`
         `}`
@@ -146,6 +146,7 @@
 `Server: Werkzeug/0.11.3 Python/3.6.0`  
 
 `{`
+    `"admin_id": 1,`
     `"id": 1,`
     `"name": "lenta.ru"`
 `}`
@@ -174,6 +175,7 @@
 `Server: Werkzeug/0.11.3 Python/3.6.0`  
 
 `{`
+    `"admin_id": 1,`
     `"id": 2,`
     `"keywords": []`
     `"name": "Имя"`
@@ -203,6 +205,7 @@
 `Server: Werkzeug/0.11.3 Python/3.6.0`  
 
 `{`
+    `"admin_id": 1,`
     `"id": 2,`
     `"keywords": []`
     `"name": "Фамилия"`
