@@ -62,11 +62,11 @@
 `Server: Werkzeug/0.11.15 Python/3.6.0`  
 
 `{`
-    `"admin_id": 1,`
     `"email": "mail@me.com",`
     `"id": 2,`
     `"name": "Имя",`
-    `"role": 2`
+    `"role": 2,`
+    `"username": "name"`
 `}`  
   
   
@@ -88,11 +88,11 @@
 `Server: Werkzeug/0.11.15 Python/3.6.0`  
 
 `{`
-    `"admin_id": 1,`
     `"email": "mail@me.com",`
     `"id": 2,`
     `"name": "имя",`
-    `"role": 2`
+    `"role": 2,`
+    `"username": "name"`
 `}`  
 
 ### Изменение пароля пользователя:
