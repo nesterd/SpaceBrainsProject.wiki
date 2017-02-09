@@ -1,5 +1,11 @@
 ### **Список ресурсов:**
 
+`/auth` - аутентификация пользователя - `POST`  
+`/register` - регистрация пользователя - `POST`  
+`/users` - список пользователей - `GET`  
+`/user/<id>` - пользователь, где <id> это номер в базе (Int) - `GET`, `PUT`, `DELETE`  
+`/user/changepass` - смена пароля пользователя - `PUT`  
+`/user/restore` - восстановление пароля пользователя - `POST`  
 `/sites` - список всех сайтов - `GET`  
 `/site/<id>` - один из сайтов, где <id> это номер в базе (Int) - `GET`, `PUT`, `DELETE`  
 `/site/<name>` - один из сайтов, где <name> его название (Str) - `GET`, `PUT`, `DELETE`  
@@ -12,17 +18,17 @@
 `/base_statistic` - статистика краулера - `GET`  
 `/base_statistic/<id>` - статистика краулера по <id> - `GET`  
 `/base_statistic/<name>` - статистика краулера по имени, где <name> имя/фамилия (Str) - `GET`  
-`/auth` - аутентификация пользователя - `POST`  
-`/register` - регистрация пользователя - `POST`  
-`/users` - список пользователей - `GET`  
-`/user/<id>` - пользователь, где <id> это номер в базе (Int) - `GET`, `PUT`, `DELETE`  
-`/admins` - список администраторов - `GET`  
 
-### **Авторизация:**
+### Авторизация:  
+ресурс: `/auth`  
+Поддерживаемые запросы: `POST`  
+Возвращаемые коды: `200`, `401`  
+Параметры: `Content-Type: application/json {"username":"", "password":""}`
 
 Используется JWT авторизация.  
-Для получения ключа необходимо сделать так:  
-`POST http://host:5000/auth` `Content-Type: application/json {"username":"someUser", "password":"secretWord"}`
+Для получения ключа необходимо отправить POST запрос:  
+`POST http://host:5000/auth`  
+`Content-Type: application/json {"username":"someUser", "password":"secretWord"}`
 
 в ответе будет ключ:  
 `HTTP/1.0 200 OK`  
@@ -32,17 +38,21 @@
 `Server: Werkzeug/0.11.3 Python/3.6.0`  
 
 `{`  
-    `"access_token": "ключ"`  
+    `"access_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE0ODY2NjMwODUsImlhdCI6MTQ4NjY1NTg4NSwibmJmIjoxNDg2NjU1ODg1LCJpZGVudGl0eSI6Mn0.8JWYAudU5-b_3zdMvHWi7xe6fs0EyagJY0iS19B1FJE"`  
 `}`
 
 его необходимо передавать в заголовке запросов в виде:  
-`Authorization:'JWT ключ'`  
+`Authorization:'JWT eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE0ODY2NjMwODUsImlhdCI6MTQ4NjY1NTg4NSwibmJmIjoxNDg2NjU1ODg1LCJpZGVudGl0eSI6Mn0.8JWYAudU5-b_3zdMvHWi7xe6fs0EyagJY0iS19B1FJE'`  
 
 ### **Создание пользователей:**
+ресурс: `/register`  
+Поддерживаемые запросы: `POST`  
+Возвращаемые коды: `200`, `400`, `403`  
+Параметры: `Content-Type: application/json {"username":"", "password":"",  "email":"", "name":""}` - обязательны для передачи. Роль и администратор будут подставлены автоматически.  
 
-Параметры username, password, email, name - обязательны для передачи. Роль и администратор будут подставлены автоматически.  
+пример:
 `POST http://host:5000/register`  
-`Content-Type: application/json {"name":"Имя", "email":"mail@me.com", "username":"name" ,"password":"secret",}`  
+`Content-Type: application/json {"name":"Имя", "email":"mail@me.com", "username":"name" ,"password":"secret"}`  
 
 ответ:  
 `HTTP/1.0 201 CREATED`  
@@ -58,13 +68,17 @@
     `"name": "Имя",`
     `"role": 2`
 `}`  
+  
+  
+### Редактирование пользователей:
+ресурс: `/user/<id>`  
+Поддерживаемые запросы: `PUT`  
+Возвращаемые коды: `200`, `201`, `400`, `403`, `404`  
+Параметры: `Content-Type: application/json {"username":"", "password":"",  "email":"", "name":""}` - обязательны для передачи, а вот их значения нет. В случае пустого значения, поле изменено не будет.  
 
-### **Редактирование пользователей:**
-
-Параметры username, password, email, name - обязательны для передачи, а вот их значения нет.  
-В случае пустого значения, поле изменено не будет.  
+пример:  
 `PUT http://host:5000/user/2`  
-`Content-Type: application/json {"name":"имя", "email":"", "username":"" ,"password":"",}`  
+`Content-Type: application/json {"name":"имя", "email":"", "username":"" ,"password":""}`  
 
 ответ:  
 `HTTP/1.0 200 OK`  
@@ -81,16 +95,17 @@
     `"role": 2`
 `}`  
 
-### **Статистика сайтов:**
+### Изменение пароля пользователя:
+ресурс: `/user/changepass`  
+Поддерживаемые запросы: `PUT`  
+Возвращаемые коды: `200`, `400`  
+Параметры: `Content-Type: application/json {"password":"", "new_password":""}`  
 
-список:
-`GET http://host:5000/base_statistic`  
-по ID:  
-`GET http://host:5000/base_statistic/1`  
-по имени:  
-`GET http://host:5000/base_statistic/lenta.ru`  
+пример:  
+`PUT http://host:5000/user/changepass`  
+`Content-Type: application/json {"password":"", "new_password":""}`  
 
-ответ:  
+ответ:
 `HTTP/1.0 200 OK`  
 `Content-Length: 109`  
 `Content-Type: application/json`  
@@ -98,14 +113,37 @@
 `Server: Werkzeug/0.11.15 Python/3.6.0`  
 
 `{`
-    `"site": "lenta.ru",`
-    `"total_count": 1,`
-    `"total_count_not_round": 4,`
-    `"total_count_round": 0`
-`}`
-  
-### **Список объектов справочника:**
+    `"message": "Password changed!"`
+`}`  
 
+### Восстановление/сброс пароля пользователя:
+ресурс: `/user/restore`  
+Поддерживаемые запросы: `POST`  
+Возвращаемые коды: `200`, `400`, `404`  
+Параметры: `Content-Type: application/json {"email":""}`  
+
+пример:  
+`POST http://host:5000/user/restore`  
+`Content-Type: application/json {"email":""}`  
+
+ответ:
+`HTTP/1.0 200 OK`  
+`Content-Length: 109`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: Werkzeug/0.11.15 Python/3.6.0`  
+
+`{`
+    `"message": "We send an email to you."`
+`}`  
+
+### Список сайтов:
+ресурс: `/sites`  
+Поддерживаемые запросы: `GET`  
+Возвращаемые коды: `200`  
+Параметры: нет  
+
+пример:  
 `GET http://host:5000/sites`
 
 ответ:  
@@ -131,8 +169,13 @@
 `}`
 
 
-### **Информация об объекте**
+### Информация об одном сайте:
+ресурс: `/sites/<id>`, `/sites/<name>`,  
+Поддерживаемые запросы: `GET`, `PUT`, `DELETE` 
+Возвращаемые коды: `200`,   
+Параметры: нет  
 
+пример:  
 по ID:  
 `GET http://host:5000/site/1`  
 по имени:  
@@ -227,4 +270,27 @@
 
 `{`  
     `"message": "Person deleted"`  
+`}`
+
+### **Статистика сайтов:**
+
+список:
+`GET http://host:5000/base_statistic`  
+по ID:  
+`GET http://host:5000/base_statistic/1`  
+по имени:  
+`GET http://host:5000/base_statistic/lenta.ru`  
+
+ответ:  
+`HTTP/1.0 200 OK`  
+`Content-Length: 109`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: Werkzeug/0.11.15 Python/3.6.0`  
+
+`{`
+    `"site": "lenta.ru",`
+    `"total_count": 1,`
+    `"total_count_not_round": 4,`
+    `"total_count_round": 0`
 `}`
