@@ -295,9 +295,10 @@
 Параметры: бывают только у `PUT` метода `Content-Type: application/json {"name":""}`  
 
 Создание объекта:  
-`PUT http://host:5000/person/`  
+`POST http://host:5000/person/Имя`  
+или:  
 `PUT http://host:5000/person/0`  
-`Content-Type: application/json {"name":""}`  
+`Content-Type: application/json {"name":"Имя"}`  
 
 ответ:  
 `HTTP/1.0 201 CREATED`  
@@ -321,11 +322,11 @@
 `Server: Werkzeug/0.11.3 Python/3.6.0`  
 
 `{`
-    `"message": "A person with name 'Медведев' already exists."`
+    `"message": "A person with name 'Имя' already exists."`
 `}`
 
-по ID:  
-`PUT http://host:5000/person/2` `Content-Type: application/json {"name":"Фамилия"}`
+редактирование:  
+`PUT http://host:5000/person/2` `Content-Type: application/json {"name":"ИмяДлинное"}`
 
 ответ:  
 `HTTP/1.0 200 OK`  
@@ -338,14 +339,11 @@
     `"admin_id": 1,`
     `"id": 2,`
     `"keywords": []`
-    `"name": "Фамилия"`
+    `"name": "ИмяДлинное"`
 `}`
 
 удаление:  
-по ID:  
 `DELETE http://host:5000/person/2`  
-по имени:  
-`DELETE http://host:5000/person/имя`
 
 ответ:  
 `HTTP/1.0 200 OK`  
