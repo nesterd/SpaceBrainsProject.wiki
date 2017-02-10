@@ -169,11 +169,11 @@
 `}`
 
 
-### Информация об одном сайте:
-ресурс: `/sites/<id>`, `/sites/<name>`,  
-Поддерживаемые запросы: `GET`, `PUT`, `DELETE` 
-Возвращаемые коды: `200`,   
-Параметры: нет  
+### Взаимодействие с объектами в списке сайтов:
+ресурс: `/site/<id>`, `/site/<name>`,  
+Поддерживаемые запросы: `GET`, `POST`, `PUT`, `DELETE` 
+Возвращаемые коды: `200`, 400, 404, 500  
+Параметры: бывают только у `PUT` метода `Content-Type: application/json {"name":""}`    
 
 пример:  
 по ID:  
@@ -194,6 +194,57 @@
     `"name": "lenta.ru"`
 `}`
 
+создание:  
+`PUT http://host:5000/site/0`  
+`Content-Type: application/json {"name":"site.ru"}`    
+или:  
+`POST http://host:5000/site/lenta.ru`  
+
+ответ:  
+`HTTP/1.0 201 CREATED`  
+`Content-Length: 40`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: Werkzeug/0.11.3 Python/3.6.0`  
+
+`{`
+    `"admin_id": 1,`
+    `"id": 1,`
+    `"name": "lenta.ru"`
+`}`
+
+изменение:  
+`PUT http://host:5000/site/lenta.ru`  
+`Content-Type: application/json {"name":"site.ru"}`  
+
+ответ:  
+`HTTP/1.0 200 OK`  
+`Content-Length: 40`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: Werkzeug/0.11.3 Python/3.6.0`  
+
+`{`
+    `"admin_id": 1,`
+    `"id": 1,`
+    `"name": "site.ru"`
+`}`
+
+
+удаление:  
+`DELETE http://host:5000/site/lenta.ru`  
+
+ответ:  
+`HTTP/1.0 200 OK`  
+`Content-Length: 40`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: Werkzeug/0.11.3 Python/3.6.0`  
+
+`{`
+    `"message": "Site deleted."`
+`}`
+
 Если в базе не найден такой объект:  
 `HTTP/1.0 404 NOT FOUND`  
 `Content-Length: 36`  
@@ -202,13 +253,19 @@
 `Server: Werkzeug/0.11.3 Python/3.6.0`  
 
 `{`
-    `"message": "Site not found"`
+    `"message": "Site not found."`
 `}`
 
-### **Создание объекта:**
+### Взаимодействие с объектами в списке персон:
+ресурс: `/person/<id>`, `/person/<name>`,  
+Поддерживаемые запросы: `GET`, `PUT`, `DELETE` 
+Возвращаемые коды: `200`, 400, 404  
+Параметры: бывают только у `PUT` метода `Content-Type: application/json {"name":""}`  
 
-по имени:  
-`POST http://host:5000/person/Имя`
+Создание объекта:  
+`PUT http://host:5000/person/`  
+`PUT http://host:5000/person/0`  
+`Content-Type: application/json {"name":""}`  
 
 ответ:  
 `HTTP/1.0 201 CREATED`  
@@ -235,8 +292,6 @@
     `"message": "A person with name 'Медведев' already exists."`
 `}`
 
-### **Редактирование объекта:**
-
 по ID:  
 `PUT http://host:5000/person/2` `Content-Type: application/json {"name":"Фамилия"}`
 
@@ -254,8 +309,7 @@
     `"name": "Фамилия"`
 `}`
 
-### **Удаление объекта:**
-
+удаление:  
 по ID:  
 `DELETE http://host:5000/person/2`  
 по имени:  
