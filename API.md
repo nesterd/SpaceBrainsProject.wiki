@@ -22,7 +22,7 @@
 ### Авторизация:  
 ресурс: `/auth`  
 Поддерживаемые запросы: `POST`  
-Возвращаемые коды: `200`, `401`  
+Возвращаемые коды: `200`, `400`  
 Параметры: `Content-Type: application/json {"username":"", "password":""}`
 
 Используется JWT авторизация.  
@@ -32,17 +32,22 @@
 
 в ответе будет ключ:  
 `HTTP/1.0 200 OK`  
-`Content-Length: 36`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.3 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
-`{`  
-    `"access_token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE0ODY2NjMwODUsImlhdCI6MTQ4NjY1NTg4NSwibmJmIjoxNDg2NjU1ODg1LCJpZGVudGl0eSI6Mn0.8JWYAudU5-b_3zdMvHWi7xe6fs0EyagJY0iS19B1FJE"`  
+`{`
+    `"email": "test",`
+    `"id": 7,`
+    `"name": "test",`
+    `"role": 3,`
+    `"token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE0ODY4MjY1ODUsImlhdCI6MTQ4NjgxOTM4NSwibmJmIjoxNDg2ODE5Mzg1LCJpZGVudGl0eSI6N30.C5wHMGHS5zsoiY_4md3tUd_7qiJ1oB6Pnh22mxEOy6U",`
+    `"token_exp": "2017-02-11 15:23:05 GMT"`
 `}`
 
-его необходимо передавать в заголовке запросов в виде:  
-`Authorization:'JWT eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE0ODY2NjMwODUsImlhdCI6MTQ4NjY1NTg4NSwibmJmIjoxNDg2NjU1ODg1LCJpZGVudGl0eSI6Mn0.8JWYAudU5-b_3zdMvHWi7xe6fs0EyagJY0iS19B1FJE'`  
+его необходимо передавать в заголовке запросов в виде ("JWT_пробел_ключ"):  
+`Authorization:"JWT eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE0ODY4MjY1ODUsImlhdCI6MTQ4NjgxOTM4NSwibmJmIjoxNDg2ODE5Mzg1LCJpZGVudGl0eSI6N30.C5wHMGHS5zsoiY_4md3tUd_7qiJ1oB6Pnh22mxEOy6U"`  
 
 ### **Создание пользователей:**
 ресурс: `/register`  
@@ -56,10 +61,10 @@
 
 ответ:  
 `HTTP/1.0 201 CREATED`  
-`Content-Length: 109`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.15 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`
     `"email": "mail@me.com",`
@@ -82,10 +87,10 @@
 
 ответ:  
 `HTTP/1.0 200 OK`  
-`Content-Length: 109`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.15 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`
     `"email": "mail@me.com",`
@@ -103,14 +108,14 @@
 
 пример:  
 `PUT http://host:5000/user/changepass`  
-`Content-Type: application/json {"password":"", "new_password":""}`  
+`Content-Type: application/json {"password":"old_one", "new_password":"new_one"}`  
 
 ответ:
 `HTTP/1.0 200 OK`  
-`Content-Length: 109`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.15 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`
     `"message": "Password changed!"`
@@ -124,14 +129,14 @@
 
 пример:  
 `POST http://host:5000/user/restore`  
-`Content-Type: application/json {"email":""}`  
+`Content-Type: application/json {"email":"some@scarymail"}`  
 
 ответ:
 `HTTP/1.0 200 OK`  
-`Content-Length: 109`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.15 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`
     `"message": "We send an email to you."`
@@ -144,14 +149,14 @@
 Параметры: нет  
 
 пример:  
-`GET http://host:5000/sites`
+`GET http://host:5000/sites`  
 
 ответ:  
 `HTTP/1.0 200 OK`  
-`Content-Length: 97`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.3 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`
     `"sites": [`
@@ -183,10 +188,10 @@
 
 ответ:  
 `HTTP/1.0 200 OK`  
-`Content-Length: 40`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.3 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`
     `"admin_id": 1,`
@@ -202,10 +207,10 @@
 
 ответ:  
 `HTTP/1.0 201 CREATED`  
-`Content-Length: 40`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.3 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`
     `"admin_id": 1,`
@@ -219,10 +224,10 @@
 
 ответ:  
 `HTTP/1.0 200 OK`  
-`Content-Length: 40`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.3 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`
     `"admin_id": 1,`
@@ -235,10 +240,10 @@
 
 ответ:  
 `HTTP/1.0 200 OK`  
-`Content-Length: 40`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.3 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`
     `"message": "Site deleted."`
@@ -246,10 +251,10 @@
 
 Если в базе не найден такой объект:  
 `HTTP/1.0 404 NOT FOUND`  
-`Content-Length: 36`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.3 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`
     `"message": "Site not found."`
@@ -266,10 +271,10 @@
 
 ответ:  
 `HTTP/1.0 200 OK`  
-`Content-Length: 97`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.3 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`
     `"persons": [`
@@ -290,7 +295,7 @@
 
 ### Взаимодействие с объектами в списке персон:
 ресурс: `/person/<id>`, `/person/<name>`,  
-Поддерживаемые запросы: `GET`, `PUT`, `DELETE` 
+Поддерживаемые запросы: `GET`, `POST`, `PUT`, `DELETE` 
 Возвращаемые коды: `200`, 400, 404  
 Параметры: бывают только у `PUT` метода `Content-Type: application/json {"name":""}`  
 
@@ -302,10 +307,10 @@
 
 ответ:  
 `HTTP/1.0 201 CREATED`  
-`Content-Length: 80`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.3 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`
     `"admin_id": 1,`
@@ -316,10 +321,10 @@
 
 В случае если объект уже существует:  
 `HTTP/1.0 400 BAD REQUEST`  
-`Content-Length: 107`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.3 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`
     `"message": "A person with name 'Имя' already exists."`
@@ -330,10 +335,10 @@
 
 ответ:  
 `HTTP/1.0 200 OK`  
-`Content-Length: 80`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.3 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`
     `"admin_id": 1,`
@@ -347,14 +352,52 @@
 
 ответ:  
 `HTTP/1.0 200 OK`  
-`Content-Length: 36`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.3 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`  
     `"message": "Person deleted"`  
 `}`
+
+
+### Список ключевых слов:
+ресурс: `/keywords`  
+Поддерживаемые запросы: `GET`  
+Возвращаемые коды: `200`  
+Параметры: нет  
+
+пример:  
+`GET http://host:5000/keywords`
+
+ответ:  
+`HTTP/1.0 200 OK`  
+`Content-Length: 00`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: SomeWebServer/0.0.0`  
+
+`{`
+    `"keywords": [`
+        `{`
+            `"id": 1,`
+            `"name": "Путину",`
+            `"person_id": 1`
+        `},`
+        `{`
+            `"id": 2,`
+            `"name": "Путиным",`
+            `"person_id": 1`
+        `},`
+        `{`
+            `"id": 3,`
+            `"name": "Путине",`
+            `"person_id": 1`
+        `}`
+    `]`
+`}`
+
 
 ### **Статистика сайтов:**
 
@@ -367,10 +410,10 @@
 
 ответ:  
 `HTTP/1.0 200 OK`  
-`Content-Length: 109`  
+`Content-Length: 00`  
 `Content-Type: application/json`  
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
-`Server: Werkzeug/0.11.15 Python/3.6.0`  
+`Server: SomeWebServer/0.0.0`  
 
 `{`
     `"site": "lenta.ru",`
