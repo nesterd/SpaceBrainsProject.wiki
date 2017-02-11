@@ -41,6 +41,9 @@
 
 ![](https://github.com/nesterd/SpaceBrainsProject/blob/master/DesktopAdmin/GUI-docs/auth/pswd/pswdChangeNotMatching.png)
 
+### Восстановление пароля.
+
+![](https://github.com/nesterd/SpaceBrainsProject/blob/master/DesktopAdmin/GUI-docs/auth/restorePassword.png)
 ## II. Общие формы для основных справочников.
 
 - Меню приложения
