@@ -38,9 +38,9 @@
 `Server: SomeWebServer/0.0.0`  
 
 `{`
-    `"email": "test",`
+    `"email": "test@email",`
     `"id": 7,`
-    `"name": "test",`
+    `"name": "testUser",`
     `"role": 3,`
     `"token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJleHAiOjE0ODY4MjY1ODUsImlhdCI6MTQ4NjgxOTM4NSwibmJmIjoxNDg2ODE5Mzg1LCJpZGVudGl0eSI6N30.C5wHMGHS5zsoiY_4md3tUd_7qiJ1oB6Pnh22mxEOy6U",`
     `"token_exp": "2017-02-11 15:23:05 GMT"`
