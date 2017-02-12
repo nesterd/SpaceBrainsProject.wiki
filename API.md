@@ -14,8 +14,7 @@
 `/keywords` - список ключевых слов поиска - `GET`  
 `/keyword/{<id>|<name>}` - ключевое слово, где <id> это номер в базе (Int), <name> текстовое значение (Str) - `GET`, `POST`, `PUT`, `DELETE`  
 `/base_statistic` - статистика краулера - `GET`  
-`/base_statistic/<id>` - статистика краулера по <id> - `GET`  
-`/base_statistic/<name>` - статистика краулера по имени, где <name> имя/фамилия (Str) - `GET`  
+`/base_statistic/<id>` - статистика краулера по <id> сайта - `GET`  
 
 ### Авторизация:  
 ресурс: `/auth`  
