@@ -2,19 +2,17 @@
 
 `/auth` - аутентификация пользователя - `POST`  
 `/register` - регистрация пользователя - `POST`  
+`/status` - информация о пользователе - `GET`  
 `/users` - список пользователей - `GET`  
-`/user/<id>` - пользователь, где <id> это номер в базе (Int) - `GET`, `PUT`, `DELETE`  
+`/user/<id>` - пользователь, где `<id>` это номер в базе (Int) - `GET`, `PUT`, `DELETE`  
 `/user/changepass` - смена пароля пользователя - `PUT`  
 `/user/restore` - восстановление пароля пользователя - `POST`  
 `/sites` - список всех сайтов - `GET`  
-`/site/<id>` - один из сайтов, где <id> это номер в базе (Int) - `GET`, `PUT`, `DELETE`  
-`/site/<name>` - один из сайтов, где <name> его название (Str) - `GET`, `PUT`, `DELETE`  
+`/site/{<id>|<name>}` - один из сайтов, где `<id>` это номер в базе (Int), `<name>` его название (Str)  - `GET`, `POST`, `PUT`, `DELETE`  
 `/persons` - список всех личностей - `GET`  
-`/person/<id>` - личность, где <id> это номер в базе (Int) - `GET`, `PUT`, `DELETE`  
-`/person/<name>` - личность, где <name> имя/фамилия (Str) - `GET`, `PUT`, `DELETE`  
+`/person/{<id>|<name>}` - личность, где `<id>` это номер в базе (Int), где `<name>` имя/фамилия (Str)  - `GET`, `POST`, `PUT`, `DELETE`  
 `/keywords` - список ключевых слов поиска - `GET`  
-`/keyword/<id>` - ключевое слово, где <id> это номер в базе (Int) - `GET`, `PUT`, `DELETE`  
-`/keyword/<name>` - ключевое слово, где <name> текстовое значение (Str) - `GET`, `PUT`, `DELETE`  
+`/keyword/{<id>|<name>}` - ключевое слово, где <id> это номер в базе (Int), <name> текстовое значение (Str) - `GET`, `POST`, `PUT`, `DELETE`  
 `/base_statistic` - статистика краулера - `GET`  
 `/base_statistic/<id>` - статистика краулера по <id> - `GET`  
 `/base_statistic/<name>` - статистика краулера по имени, где <name> имя/фамилия (Str) - `GET`  
@@ -175,12 +173,12 @@
 
 
 ### Взаимодействие с объектами в списке сайтов:  
-ресурс: `/site/<id>`, `/site/<name>`  
+ресурс: `/site`, `/site/<id>`, `/site/<name>`  
 Поддерживаемые запросы: `GET`, `POST`, `PUT`, `DELETE`  
-Возвращаемые коды: `200`, `400`, `404`, `500`  
-Параметры: бывают только у `PUT` метода `Content-Type: application/json {"name":""}`  
+Возвращаемые коды: `200`, `201`, `400`, `403`, `404`  
+Параметры: `Content-Type: application/json {"name":""}`  
 
-пример:  
+получить информацию:  
 по ID:  
 `GET http://host:5000/site/1`  
 по имени:  
@@ -203,7 +201,8 @@
 `PUT http://host:5000/site/0`  
 `Content-Type: application/json {"name":"site.ru"}`    
 или:  
-`POST http://host:5000/site/lenta.ru`  
+`POST http://host:5000/site`  
+`Content-Type: application/json {"name":"site.ru"}`    
 
 ответ:  
 `HTTP/1.0 201 CREATED`  
@@ -219,7 +218,7 @@
 `}`
 
 изменение:  
-`PUT http://host:5000/site/lenta.ru`  
+`PUT http://host:5000/site/1`  
 `Content-Type: application/json {"name":"site.ru"}`  
 
 ответ:  
@@ -236,7 +235,7 @@
 `}`
 
 удаление:  
-`DELETE http://host:5000/site/lenta.ru`  
+`DELETE http://host:5000/site/1`  
 
 ответ:  
 `HTTP/1.0 200 OK`  
@@ -294,13 +293,33 @@
 `}`
 
 ### Взаимодействие с объектами в списке персон:
-ресурс: `/person/<id>`, `/person/<name>`,  
+ресурс: `/person`, `/person/<id>`, `/person/<name>`  
 Поддерживаемые запросы: `GET`, `POST`, `PUT`, `DELETE` 
-Возвращаемые коды: `200`, 400, 404  
-Параметры: бывают только у `PUT` метода `Content-Type: application/json {"name":""}`  
+Возвращаемые коды: `200`, `201`, `400`, `403`, `404`  
+Параметры: `Content-Type: application/json {"name":""}`  
+
+Информация об объекте:  
+`GET http://host:5000/person/1`
+или:  
+`GET http://host:5000/person/Фамилия`
+
+ответ:  
+`HTTP/1.0 200 OK`  
+`Content-Length: 00`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: SomeWebServer/0.0.0`  
+
+`{`
+    `"admin_id": 1,`
+    `"id": 2,`
+    `"keywords": []`
+    `"name": "Фамилия"`
+`}`
 
 Создание объекта:  
-`POST http://host:5000/person/Имя`  
+`POST http://host:5000/person`  
+`Content-Type: application/json {"name":"Имя"}`  
 или:  
 `PUT http://host:5000/person/0`  
 `Content-Type: application/json {"name":"Имя"}`  
@@ -331,7 +350,8 @@
 `}`
 
 редактирование:  
-`PUT http://host:5000/person/2` `Content-Type: application/json {"name":"ИмяДлинное"}`
+`PUT http://host:5000/person/2`  
+`Content-Type: application/json {"name":"ИмяДлинное"}`  
 
 ответ:  
 `HTTP/1.0 200 OK`  
@@ -360,7 +380,6 @@
 `{`  
     `"message": "Person deleted"`  
 `}`
-
 
 ### Список ключевых слов:
 ресурс: `/keywords`  
@@ -398,6 +417,91 @@
     `]`
 `}`
 
+### Взаимодействие с объектами в списке ключевых слов:  
+ресурс: `/keyword`, `/keyword/<id>`, `/keyword/<name>`  
+Поддерживаемые запросы: `GET`, `POST`, `PUT`, `DELETE` 
+Возвращаемые коды: `200`, `201`, `400`, `403`, `404`  
+Параметры: `Content-Type: application/json {"name":"", "person_id": ""}`  
+
+Информация об объекте:  
+`GET http://host:5000/keyword/1`
+или:  
+`GET http://host:5000/keyword/Путину`
+
+ответ:  
+`HTTP/1.0 200 OK`  
+`Content-Length: 00`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: SomeWebServer/0.0.0`  
+
+`{`
+    `"id": 2,`
+    `"name": "Путину",`
+    `"person_id": 1`
+`}`
+
+Создание объекта:  
+`POST http://host:5000/keyword`  
+`Content-Type: application/json {"name":"Медведеву", "person_id": "2"}`  
+или:  
+`PUT http://host:5000/keyword/0`  
+`Content-Type: application/json {"name":"Медведеву", "person_id": "2"}`  
+
+ответ:  
+`HTTP/1.0 201 CREATED`  
+`Content-Length: 00`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: SomeWebServer/0.0.0`  
+
+`{`
+    `"id": 4,`
+    `"name": "Медведеву",`
+    `"person_id": 2`
+`}`
+
+В случае если объект уже существует:  
+`HTTP/1.0 400 BAD REQUEST`  
+`Content-Length: 00`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: SomeWebServer/0.0.0`  
+
+`{`
+    `"message": "A keyword with name 'Медведеву' already exists."`
+`}`
+
+редактирование:  
+`PUT http://host:5000/keyword/2`  
+`Content-Type: application/json {"name":"ИмяДлинное", "person_id": "3"}`  
+
+ответ:  
+`HTTP/1.0 200 OK`  
+`Content-Length: 00`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: SomeWebServer/0.0.0`  
+
+`{`
+    `"id": 2,`
+    `"name": "ИмяДлинное",`
+    `"person_id": 3`
+`}`
+
+удаление:  
+`DELETE http://host:5000/keyword/2`  
+
+ответ:  
+`HTTP/1.0 200 OK`  
+`Content-Length: 00`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: SomeWebServer/0.0.0`  
+
+`{`  
+    `"message": "Keyword deleted"`  
+`}`
 
 ### **Статистика сайтов:**
 
