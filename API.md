@@ -550,24 +550,24 @@
 `Date: Thu, 1 Jan 1970 00:00:00 GMT`  
 `Server: SomeWebServer/0.0.0`  
 
-`{`  
-  `"id": 1,`  
-  `"name": "lenta.ru",`  
-  `"persons": [`  
-    `{`  
-      `"id": 1,`  
-      `"name": "Путин В.В.",`  
-      `"rank": "10"`  
-    `},`  
-    `{`  
-      `"id": 4,`  
-      `"name": "Иванов И.И.",`  
-      `"rank": "7"`  
-    `},`  
-    `{`  
-      `"id": 5,`  
-      `"name": "Петров А.",`  
-      `"rank": "not found statistic for this person"`  
-    `}`  
-  `]`  
-`}`  
+`{`
+  `"id": 1,`
+  `"name": "lenta.ru",`
+  `"persons": [`
+    `{`
+      `"id": 1,`
+      `"name": "Путин В.В.",`
+      `"rank": "10"`
+    `},`
+    `{`
+      `"id": 4,`
+      `"name": "Иванов И.И.",`
+      `"rank": "7"`
+    `},`
+    `{`
+      `"id": 5,`
+      `"name": "Петров А.",`
+      `"rank": "not found statistic for this person"`
+    `}`
+  `]`
+`}`
