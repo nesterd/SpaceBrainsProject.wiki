@@ -28,7 +28,7 @@
 `POST http://host:5000/auth`  
 `Content-Type: application/json {"username":"someUser", "password":"secretWord"}`
 
-в ответе будет ключ:  
+в ответе будет ключ - `token:`:  
 `HTTP/1.0 200 OK`  
 `Content-Length: 00`  
 `Content-Type: application/json`  
