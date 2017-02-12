@@ -15,7 +15,7 @@
 `/keyword/{<id>|<name>}` - ключевое слово, где <id> это номер в базе (Int), <name> текстовое значение (Str) - `GET`, `POST`, `PUT`, `DELETE`  
 `/base_statistic` - общая статистика краулера, отображает количество скачанных страниц, не распарсенных страниц, распарсенных - `GET`  
 `/base_statistic/{<id>}` - статистика краулера по `<id>` сайта - `GET`  
-`/rank_statistic` - общая статистика краулера, отображает количество найденных совпадений для персон и для всех сайтов - `GET`
+`/rank_statistic` - общая статистика краулера, отображает количество найденных совпадений для персон и для всех сайтов - `GET`  
 `/rank_statistic/{<id>}` - статистика краулера по `<id>` сайта - `GET`     
 `/rank_statistic/{<date>}` - статистика краулера по `<date>`, верный формат `<%Y-%m-%d>` - `GET`  
 `/rank_statistic/{<id>}/{<date>}` - статистика краулера по `<id>` и `<date>` - `GET`   
@@ -509,14 +509,12 @@
     `"message": "Keyword deleted"`  
 `}`
 
-### **Статистика сайтов:**
+### **Запрос на статистку - количество скачанных сайтов:**
 
 список:
 `GET http://host:5000/base_statistic`  
 по ID:  
 `GET http://host:5000/base_statistic/1`  
-по имени:  
-`GET http://host:5000/base_statistic/lenta.ru`  
 
 ответ:  
 `HTTP/1.0 200 OK`  
@@ -531,3 +529,45 @@
     `"total_count_not_round": 4,`
     `"total_count_round": 0`
 `}`
+
+### **Запрос на статистку - популярности персоны:**
+
+список:
+`GET http://host:5000/rank_statistic`  
+по ID:  
+`GET http://host:5000/rank_statistic/1`  
+по Date:  
+`GET http://host:5000/rank_statistic/2017-02-11`  
+по ID, Date:  
+`GET http://host:5000/rank_statistic/1/2017-02-11`   
+по ID, Date1/Date2:  
+`GET http://host:5000/rank_statistic/1/2017-02-10/2017-02-11`   
+
+ответ:  
+`HTTP/1.0 200 OK`  
+`Content-Length: 00`  
+`Content-Type: application/json`  
+`Date: Thu, 1 Jan 1970 00:00:00 GMT`  
+`Server: SomeWebServer/0.0.0`  
+
+{
+  "id": 1,
+  "name": "lenta.ru",
+  "persons": [
+    {
+      "id": 1,
+      "name": "Путин В.В.",
+      "rank": "10"
+    },
+    {
+      "id": 4,
+      "name": "Иванов И.И.",
+      "rank": "7"
+    },
+    {
+      "id": 5,
+      "name": "Петров А.",
+      "rank": "not found statistic for this person"
+    }
+  ]
+}
