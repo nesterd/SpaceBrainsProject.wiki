@@ -571,3 +571,5 @@
     `}`
   `]`
 `}`
+
+`"rank": "not found statistic for this person"` - статистика не была подсчитана.
